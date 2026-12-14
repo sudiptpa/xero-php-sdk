@@ -878,27 +878,30 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 | `Type` | string or null | `setType()` |
 | `Description` | string or null | `setDescription()` |
 | `UpdatedDateUTC` | string or null | `setUpdatedDateUTC()` |
+| `CreatedIn` | string or null | `setCreatedIn()` |
 | `BudgetLines` | list of objects ([Accounting\Budget\BudgetLine](accounting.md#accountingbudgetbudgetline)) | `addBudgetLine()` |
 | `Tracking` | list of objects ([Accounting\TrackingCategory\TrackingCategory](accounting.md#accountingtrackingcategorytrackingcategory)) | `addTracking()` |
 
 ### Public methods
 
-- [`getBudgetID(): ?string`](../../src/Accounting/Budget/Budget.php#L29)
-- [`setBudgetID(?string $budgetID): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L34)
-- [`getStatus(): ?string`](../../src/Accounting/Budget/Budget.php#L41)
-- [`setStatus(?string $status): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L46)
-- [`getType(): ?string`](../../src/Accounting/Budget/Budget.php#L53)
-- [`setType(?string $type): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L58)
-- [`getDescription(): ?string`](../../src/Accounting/Budget/Budget.php#L65)
-- [`setDescription(?string $description): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L70)
-- [`getUpdatedDateUTC(): ?string`](../../src/Accounting/Budget/Budget.php#L77)
-- [`setUpdatedDateUTC(?string $updatedDateUTC): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L82)
-- [`getBudgetLines(): array`](../../src/Accounting/Budget/Budget.php#L92)
-- [`setBudgetLines(array $budgetLines): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L100)
-- [`addBudgetLine(\Sujip\Xero\Accounting\Budget\BudgetLine $budgetLine): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L107)
-- [`getTracking(): array`](../../src/Accounting/Budget/Budget.php#L117)
-- [`setTracking(array $tracking): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L125)
-- [`addTracking(\Sujip\Xero\Accounting\TrackingCategory\TrackingCategory $tracking): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L132)
+- [`getBudgetID(): ?string`](../../src/Accounting/Budget/Budget.php#L30)
+- [`setBudgetID(?string $budgetID): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L35)
+- [`getStatus(): ?string`](../../src/Accounting/Budget/Budget.php#L42)
+- [`setStatus(?string $status): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L47)
+- [`getType(): ?string`](../../src/Accounting/Budget/Budget.php#L54)
+- [`setType(?string $type): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L59)
+- [`getDescription(): ?string`](../../src/Accounting/Budget/Budget.php#L66)
+- [`setDescription(?string $description): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L71)
+- [`getUpdatedDateUTC(): ?string`](../../src/Accounting/Budget/Budget.php#L78)
+- [`setUpdatedDateUTC(?string $updatedDateUTC): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L83)
+- [`getCreatedIn(): ?string`](../../src/Accounting/Budget/Budget.php#L90)
+- [`setCreatedIn(?string $createdIn): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L95)
+- [`getBudgetLines(): array`](../../src/Accounting/Budget/Budget.php#L105)
+- [`setBudgetLines(array $budgetLines): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L113)
+- [`addBudgetLine(\Sujip\Xero\Accounting\Budget\BudgetLine $budgetLine): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L120)
+- [`getTracking(): array`](../../src/Accounting/Budget/Budget.php#L130)
+- [`setTracking(array $tracking): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L138)
+- [`addTracking(\Sujip\Xero\Accounting\TrackingCategory\TrackingCategory $tracking): Sujip\Xero\Accounting\Budget\Budget`](../../src/Accounting/Budget/Budget.php#L145)
 
 ## Accounting\Budget\BudgetBalance
 
@@ -912,19 +915,13 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 | --- | --- | --- |
 | `Period` | string or null | `setPeriod()` |
 | `Amount` | int, float, or null | `setAmount()` |
-| `UnitAmount` | int, float, or null | `setUnitAmount()` |
-| `Notes` | string or null | `setNotes()` |
 
 ### Public methods
 
-- [`getPeriod(): ?string`](../../src/Accounting/Budget/BudgetBalance.php#L17)
-- [`setPeriod(?string $period): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L22)
-- [`getAmount(): ?float`](../../src/Accounting/Budget/BudgetBalance.php#L29)
-- [`setAmount(?float $amount): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L34)
-- [`getUnitAmount(): ?float`](../../src/Accounting/Budget/BudgetBalance.php#L41)
-- [`setUnitAmount(?float $unitAmount): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L46)
-- [`getNotes(): ?string`](../../src/Accounting/Budget/BudgetBalance.php#L53)
-- [`setNotes(?string $notes): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L58)
+- [`getPeriod(): ?string`](../../src/Accounting/Budget/BudgetBalance.php#L15)
+- [`setPeriod(?string $period): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L20)
+- [`getAmount(): ?float`](../../src/Accounting/Budget/BudgetBalance.php#L27)
+- [`setAmount(?float $amount): Sujip\Xero\Accounting\Budget\BudgetBalance`](../../src/Accounting/Budget/BudgetBalance.php#L32)
 
 ## Accounting\Budget\BudgetLine
 
@@ -977,7 +974,8 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 
 - [`__construct(\Sujip\Xero\Client $client, string $contactGroupId)`](../../src/Accounting/ContactGroup/ContactAssignments.php#L12)
 - [`attach(string ...$contactIds): Sujip\Xero\Accounting\ContactGroup\ContactGroup`](../../src/Accounting/ContactGroup/ContactAssignments.php#L18)
-- [`remove(string $contactId): bool`](../../src/Accounting/ContactGroup/ContactAssignments.php#L37)
+- [`removeAll(): bool`](../../src/Accounting/ContactGroup/ContactAssignments.php#L37)
+- [`remove(string $contactId): bool`](../../src/Accounting/ContactGroup/ContactAssignments.php#L46)
 
 ## Accounting\ContactGroup\ContactGroup
 
@@ -4185,27 +4183,27 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 
 - [`__construct(\Sujip\Xero\Client $client)`](../../src/Accounting/Report/Reports.php#L16)
 - [`scopes(): Sujip\Xero\Support\ScopeRequirements`](../../src/Accounting/Report/Reports.php#L21)
-- [`list(): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/Report/Reports.php#L32)
-- [`find(string $reportId): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L47)
+- [`list(): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/Report/Reports.php#L42)
+- [`find(string $reportId): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L57)
 - [`profitAndLoss(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L55)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L65)
 - [`balanceSheet(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L63)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L73)
 - [`trialBalance(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L71)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L81)
 - [`bankSummary(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L79)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L89)
 - [`budgetSummary(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L87)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L97)
 - [`executiveSummary(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L95)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L105)
 - [`agedReceivablesByContact(string $contactId, array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L103)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L113)
 - [`agedPayablesByContact(string $contactId, array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L111)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L121)
 - [`tenNinetyNine(array $query = array (
-)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L119)
-- [`mapReport(array $payload): Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L172)
+)): ?\Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L129)
+- [`mapReport(array $payload): Sujip\Xero\Accounting\Report\Report`](../../src/Accounting/Report/Reports.php#L182)
 
 ## Accounting\Report\TenNinetyNineContact
 

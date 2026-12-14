@@ -6,7 +6,15 @@ Covers the main Accounting API surface used in production integrations.
 
 - `accounting.contacts.read` / `accounting.contacts`: contacts and contact groups
 - `accounting.settings.read` / `accounting.settings`: accounts, items, tax rates, tracking categories, branding themes, organisations, users
-- `accounting.transactions.read` / `accounting.transactions`: invoices, payments, credit notes, bank transactions, manual journals, purchase orders, quotes, receipts, repeating invoices
+- `accounting.invoices.read` / `accounting.invoices`: invoices, credit notes, linked transactions, quotes, purchase orders, repeating invoices
+- `accounting.payments.read` / `accounting.payments`: payments, batch payments, overpayments, prepayments
+- `accounting.banktransactions.read` / `accounting.banktransactions`: bank transactions, bank transfers
+- `accounting.manualjournals.read` / `accounting.manualjournals`: manual journals
+- `accounting.reports.*.read`: one scope for each report, for example `accounting.reports.balancesheet.read`
+- `accounting.budgets.read`: budgets
+
+Receipts and expense claims have no granular scope. They need the broad
+`accounting.transactions` scope, which Xero retires on 13 September 2027.
 
 ## Contacts
 
@@ -74,6 +82,14 @@ $contact = $xero->accounting()
 ```
 
 ## Invoices
+
+Send sales invoices (`ACCREC`) and bills (`ACCPAY`) in separate requests. Xero
+rejects a request that mixes them.
+
+When an organisation reaches its daily limit for invoice emails, Xero currently
+returns a 500, which throws `RequestException`. From 14 January 2027 it plans to
+return a 429 instead, which throws `RateLimitException`. Handle both, and try
+again after the limit resets.
 
 ```php
 use Sujip\Xero\Accounting\Invoice\Invoice;
@@ -464,6 +480,15 @@ $group = $xero->accounting()
     ->name('Strategic Partners')
     ->save()
     ->attachContacts('contact-id');
+```
+
+Remove every contact from a group:
+
+```php
+$xero->accounting()
+    ->contactGroups()
+    ->contacts('group-id')
+    ->removeAll();
 ```
 
 ## Users

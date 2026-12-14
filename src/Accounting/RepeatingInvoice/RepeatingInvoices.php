@@ -28,7 +28,7 @@ final class RepeatingInvoices implements DefinesScopes
     {
         return new ScopeRequirements(
             broad: ['accounting.transactions'],
-            granular: ['accounting.transactions.read', 'accounting.transactions']
+            granular: ['accounting.invoices.read', 'accounting.invoices']
         );
     }
 

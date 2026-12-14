@@ -158,7 +158,7 @@ final class QuotesTest extends TestCase
         $scopes = $resource->scopes();
 
         self::assertSame(['accounting.transactions'], $scopes->broad);
-        self::assertSame(['accounting.transactions.read', 'accounting.transactions'], $scopes->granular);
+        self::assertSame(['accounting.invoices.read', 'accounting.invoices'], $scopes->granular);
     }
 
     public function test_it_can_paginate_quotes(): void

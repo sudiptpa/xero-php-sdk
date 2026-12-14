@@ -34,6 +34,7 @@ final class BudgetsTest extends TestCase
                 'BudgetID' => 'budget-1',
                 'Type' => 'TRACKING',
                 'Description' => 'Daniels Northern Budget',
+                'CreatedIn' => 'BUDGETS_MANAGER',
                 'UpdatedDateUTC' => '/Date(1622138002077+0000)/',
                 'Tracking' => [[
                     'TrackingCategoryID' => 'category-1',
@@ -46,7 +47,6 @@ final class BudgetsTest extends TestCase
                     'BudgetBalances' => [[
                         'Period' => '2019-08',
                         'Amount' => 1000,
-                        'Notes' => 'Sample note',
                     ]],
                 ]],
             ]],
@@ -73,6 +73,8 @@ final class BudgetsTest extends TestCase
         self::assertSame('/api.xro/2.0/Budgets/budget-1', $transport->requests()[1]->path);
         self::assertInstanceOf(Budget::class, $budget);
         self::assertSame('TRACKING', $budget->getType());
+        self::assertSame('BUDGETS_MANAGER', $budget->getCreatedIn());
+        self::assertNull($firstBudget->getCreatedIn());
         self::assertSame('APPROVED', $firstBudget->getStatus());
         self::assertSame('Daniels Northern Budget', $budget->getDescription());
         self::assertSame('/Date(1622138002077+0000)/', $budget->getUpdatedDateUTC());
@@ -84,7 +86,6 @@ final class BudgetsTest extends TestCase
         $balance = $line->getBudgetBalances()[0];
         self::assertSame('2019-08', $balance->getPeriod());
         self::assertSame(1000.0, $balance->getAmount());
-        self::assertSame('Sample note', $balance->getNotes());
 
         $tracking = $budget->getTracking()[0];
         self::assertSame('category-1', $tracking->getTrackingCategoryID());
@@ -125,17 +126,5 @@ final class BudgetsTest extends TestCase
         self::assertCount(1, $budget->getBudgetLines());
         self::assertCount(1, $budget->getTracking());
         self::assertSame('2019-09', $line->getBudgetBalances()[0]->getPeriod());
-    }
-
-    public function test_budget_balance_exposes_unit_amount(): void
-    {
-        $balance = (new BudgetBalance())->fill([
-            'Period' => '2019-08',
-            'Amount' => 1000,
-            'UnitAmount' => 12.5,
-            'Notes' => 'Sample note',
-        ]);
-
-        self::assertSame(12.5, $balance->getUnitAmount());
     }
 }

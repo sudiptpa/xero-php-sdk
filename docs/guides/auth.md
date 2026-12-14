@@ -97,6 +97,11 @@ The token tracks two expiry times:
 
 Custom connections use client credentials. There is no tenant discovery step.
 
+Xero stopped accepting new custom connections on 1 December 2026. Existing ones
+keep working until September 2027. New apps for a single organisation should use
+a [Single Organisation App](https://developer.xero.com/documentation/guides/oauth2/custom-connections/)
+with the authorization code flow above.
+
 ```php
 $client = $connections->customConnection([
     'finance.statements.read',
@@ -120,8 +125,9 @@ $connections->disconnectTenant('tenant-id');
 - User-consent flows need `openid`, `profile`, `email`, and `offline_access` plus the API scopes you use
 - `accounting.contacts.read`: read contacts
 - `accounting.contacts`: write contacts
-- `accounting.transactions.read`: read invoices, payments, credit notes
-- `accounting.transactions`: write transactions
+- `accounting.invoices.read` / `accounting.invoices`: invoices and credit notes
+- `accounting.payments.read` / `accounting.payments`: payments
+- `accounting.banktransactions.read` / `accounting.banktransactions`: bank transactions
 - Keep scope lists small for payroll, files, assets, finance, and app-store flows
 - Apps created on or after 2 March 2026 must use granular scopes
 - Apps created before 2 March 2026 can start requesting granular scopes from April 2026

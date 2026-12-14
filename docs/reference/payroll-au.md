@@ -1005,14 +1005,14 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 
 ### Public methods
 
-- [`__construct(\Sujip\Xero\Client $client)`](../../src/Payroll/AU/Timesheet/Payload.php#L18)
-- [`payrollCalendar(string $payrollCalendarId): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L22)
-- [`employee(string $employeeId): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L30)
-- [`startDate(string $startDate): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L38)
-- [`endDate(string $endDate): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L46)
-- [`timesheetLines(array $lines): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L55)
+- [`__construct(\Sujip\Xero\Client $client)`](../../src/Payroll/AU/Timesheet/Payload.php#L17)
+- [`payrollCalendar(string $payrollCalendarId): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L21)
+- [`employee(string $employeeId): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L29)
+- [`startDate(string $startDate): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L37)
+- [`endDate(string $endDate): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L45)
+- [`timesheetLines(array $lines): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L54)
 - [`idempotencyKey(string $key): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Payload.php#L65)
-- [`save(): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Payload.php#L72)
+- [`save(): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Payload.php#L73)
 
 ## Payroll\AU\Timesheet\Timesheet
 
@@ -1032,59 +1032,32 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 | `status` | string or null | `setStatus()` |
 | `totalHours` | int, float, or null | `setTotalHours()` |
 | `updatedDateUTC` | string or null | `setUpdatedDateUTC()` |
-| `timesheetLines` | list of objects ([Payroll\AU\Timesheet\TimesheetLine](#payrollautimesheettimesheetline)) | `()` |
+| `timesheetLines` | list of objects ([Payroll\AU\Timesheet\TimesheetLine](payroll-au.md#payrollautimesheettimesheetline)) | `()` |
 
 ### Public methods
 
-- [`__construct(?\Sujip\Xero\Client $client = NULL)`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getTimesheetID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setTimesheetID(?string $timesheetID): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getPayrollCalendarID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setPayrollCalendarID(?string $payrollCalendarID): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getEmployeeID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setEmployeeID(?string $employeeID): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getStartDate(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setStartDate(?string $startDate): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getEndDate(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setEndDate(?string $endDate): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getStatus(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setStatus(?string $status): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getTotalHours(): ?float`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setTotalHours(?float $totalHours): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getUpdatedDateUTC(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`setUpdatedDateUTC(?string $updatedDateUTC): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`getTimesheetLines(): array`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`addTimesheetLine(TimesheetLine $line): self`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`approve(?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`revert(?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-- [`delete(): bool`](../../src/Payroll/AU/Timesheet/Timesheet.php)
-
-## Payroll\AU\Timesheet\Timesheets
-
-[Source](../../src/Payroll/AU/Timesheet/Timesheets.php)
-
-### Public methods
-
-- [`page(int $page): static`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`perPage(int $perPage): static`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`__construct(\Sujip\Xero\Client $client)`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`scopes(): Sujip\Xero\Support\ScopeRequirements`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`filter(string $filter): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`status(string $status): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`startDate(string $date): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`endDate(string $date): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`sort(string $sort): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`get(): Sujip\Xero\Support\ResourceCollection`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`paginate(?int $page = NULL, ?int $perPage = NULL): Sujip\Xero\Support\PaginatedCollection`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`find(string $timesheetId): ?\Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`create(): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`approve(string $timesheetId, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`revert(string $timesheetId, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`delete(string $timesheetId): bool`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`createLine(string $timesheetId, TimesheetLine $line, ?string $idempotencyKey = NULL): TimesheetLine`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`updateLine(string $timesheetId, string $timesheetLineId, TimesheetLine $line, ?string $idempotencyKey = NULL): TimesheetLine`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`deleteLine(string $timesheetId, string $timesheetLineId): bool`](../../src/Payroll/AU/Timesheet/Timesheets.php)
-- [`mapTimesheet(array $timesheet): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php)
+- [`__construct(?\Sujip\Xero\Client $client = NULL)`](../../src/Payroll/AU/Timesheet/Timesheet.php#L26)
+- [`getTimesheetID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L30)
+- [`setTimesheetID(?string $timesheetID): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L35)
+- [`getPayrollCalendarID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L42)
+- [`setPayrollCalendarID(?string $payrollCalendarID): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L47)
+- [`getEmployeeID(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L54)
+- [`setEmployeeID(?string $employeeID): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L59)
+- [`getStartDate(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L66)
+- [`setStartDate(?string $startDate): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L71)
+- [`getEndDate(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L78)
+- [`setEndDate(?string $endDate): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L83)
+- [`getStatus(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L90)
+- [`setStatus(?string $status): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L95)
+- [`getTotalHours(): ?float`](../../src/Payroll/AU/Timesheet/Timesheet.php#L102)
+- [`setTotalHours(?float $totalHours): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L107)
+- [`getUpdatedDateUTC(): ?string`](../../src/Payroll/AU/Timesheet/Timesheet.php#L114)
+- [`setUpdatedDateUTC(?string $updatedDateUTC): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L119)
+- [`getTimesheetLines(): array`](../../src/Payroll/AU/Timesheet/Timesheet.php#L127)
+- [`addTimesheetLine(\Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine $line): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L132)
+- [`approve(?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L155)
+- [`revert(?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheet.php#L160)
+- [`delete(): bool`](../../src/Payroll/AU/Timesheet/Timesheet.php#L165)
 
 ## Payroll\AU\Timesheet\TimesheetLine
 
@@ -1102,18 +1075,43 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 | `trackingItemID` | string or null | `setTrackingItemID()` |
 | `numberOfUnits` | int, float, or null | `setNumberOfUnits()` |
 
-Implements `SerializesRequest` for line create and update requests.
+### Public methods
+
+- [`getTimesheetLineID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L19)
+- [`setTimesheetLineID(?string $timesheetLineID): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L24)
+- [`getDate(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L31)
+- [`setDate(?string $date): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L36)
+- [`getEarningsRateID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L43)
+- [`setEarningsRateID(?string $earningsRateID): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L48)
+- [`getTrackingItemID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L55)
+- [`setTrackingItemID(?string $trackingItemID): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L60)
+- [`getNumberOfUnits(): ?float`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L67)
+- [`setNumberOfUnits(?float $numberOfUnits): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L72)
+- [`toRequest(): array`](../../src/Payroll/AU/Timesheet/TimesheetLine.php#L92)
+
+## Payroll\AU\Timesheet\Timesheets
+
+[Source](../../src/Payroll/AU/Timesheet/Timesheets.php)
 
 ### Public methods
 
-- [`getTimesheetLineID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`setTimesheetLineID(?string $timesheetLineID): self`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`getDate(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`setDate(?string $date): self`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`getEarningsRateID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`setEarningsRateID(?string $earningsRateID): self`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`getTrackingItemID(): ?string`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`setTrackingItemID(?string $trackingItemID): self`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`getNumberOfUnits(): ?float`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`setNumberOfUnits(?float $numberOfUnits): self`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
-- [`toRequest(): array`](../../src/Payroll/AU/Timesheet/TimesheetLine.php)
+- [`page(int $page): static`](../../src/Payroll/AU/Timesheet/Timesheets.php#L13)
+- [`perPage(int $perPage): static`](../../src/Payroll/AU/Timesheet/Timesheets.php#L21)
+- [`__construct(\Sujip\Xero\Client $client)`](../../src/Payroll/AU/Timesheet/Timesheets.php#L23)
+- [`scopes(): Sujip\Xero\Support\ScopeRequirements`](../../src/Payroll/AU/Timesheet/Timesheets.php#L27)
+- [`filter(string $filter): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php#L35)
+- [`status(string $status): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php#L43)
+- [`startDate(string $date): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php#L51)
+- [`endDate(string $date): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php#L59)
+- [`sort(string $sort): Sujip\Xero\Payroll\AU\Timesheet\Timesheets`](../../src/Payroll/AU/Timesheet/Timesheets.php#L67)
+- [`get(): Sujip\Xero\Support\ResourceCollection`](../../src/Payroll/AU/Timesheet/Timesheets.php#L76)
+- [`paginate(?int $page = NULL, ?int $perPage = NULL): Sujip\Xero\Support\PaginatedCollection`](../../src/Payroll/AU/Timesheet/Timesheets.php#L93)
+- [`find(string $timesheetId): ?\Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php#L106)
+- [`create(): Sujip\Xero\Payroll\AU\Timesheet\Payload`](../../src/Payroll/AU/Timesheet/Timesheets.php#L114)
+- [`approve(string $timesheetId, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php#L119)
+- [`revert(string $timesheetId, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php#L124)
+- [`delete(string $timesheetId): bool`](../../src/Payroll/AU/Timesheet/Timesheets.php#L129)
+- [`createLine(string $timesheetId, \Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine $line, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/Timesheets.php#L136)
+- [`updateLine(string $timesheetId, string $timesheetLineId, \Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine $line, ?string $idempotencyKey = NULL): Sujip\Xero\Payroll\AU\Timesheet\TimesheetLine`](../../src/Payroll/AU/Timesheet/Timesheets.php#L148)
+- [`deleteLine(string $timesheetId, string $timesheetLineId): bool`](../../src/Payroll/AU/Timesheet/Timesheets.php#L160)
+- [`mapTimesheet(array $timesheet): Sujip\Xero\Payroll\AU\Timesheet\Timesheet`](../../src/Payroll/AU/Timesheet/Timesheets.php#L168)

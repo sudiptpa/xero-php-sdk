@@ -2,6 +2,21 @@
 
 All notable changes to this package are documented here.
 
+## 6.0.0 (Unreleased)
+
+### Added
+
+- Added `Budget::getCreatedIn()` to show which Xero tool created a budget.
+- Added `contacts($groupId)->removeAll()` to empty a contact group.
+
+### Fixed
+
+- `scopes()->granular` now lists Xero's current scope names for Accounting resources. Broad scopes stop working on 13 September 2027.
+
+### Removed
+
+- Removed `unitAmount` and `notes` from budget balances. Xero no longer defines them.
+
 ## 5.1.0 (2026-11-05)
 
 ### Added

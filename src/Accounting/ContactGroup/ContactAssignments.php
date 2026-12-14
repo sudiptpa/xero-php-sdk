@@ -34,6 +34,15 @@ final readonly class ContactAssignments
             ->mapContactGroup($contactGroup);
     }
 
+    public function removeAll(): bool
+    {
+        $response = $this->client
+            ->delete('/api.xro/2.0/ContactGroups/' . $this->contactGroupId . '/Contacts')
+            ->send();
+
+        return $response->status === 204;
+    }
+
     public function remove(string $contactId): bool
     {
         $response = $this->client

@@ -31,7 +31,7 @@ final class Accounts implements PaginatesResults, DefinesScopes
     {
         return new ScopeRequirements(
             broad: ['accounting.settings'],
-            granular: ['accounting.accounts.read', 'accounting.accounts']
+            granular: ['accounting.settings.read', 'accounting.settings']
         );
     }
 

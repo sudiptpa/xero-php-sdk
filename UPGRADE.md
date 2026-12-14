@@ -1,5 +1,13 @@
 # Upgrade Guide
 
+## 6.0.0
+
+### Accounting
+
+- `BudgetBalance::getUnitAmount()`, `setUnitAmount()`, `getNotes()`, and `setNotes()` have been removed. Use `getPeriod()` and `getAmount()`.
+- `scopes()->granular` returns different values. If you build your authorization URL from it, ask users to connect again so the new scopes are granted.
+- Receipts and expense claims now return an empty `granular` list. They only work with the broad `accounting.transactions` scope.
+
 ## 5.0.0
 
 The latest Accounting and Payroll audit removed operations and fields that are

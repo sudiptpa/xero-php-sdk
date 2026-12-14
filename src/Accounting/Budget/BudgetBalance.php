@@ -11,8 +11,6 @@ final class BudgetBalance extends Model
 {
     private ?string $period = null;
     private ?float $amount = null;
-    private ?float $unitAmount = null;
-    private ?string $notes = null;
 
     public function getPeriod(): ?string
     {
@@ -38,30 +36,6 @@ final class BudgetBalance extends Model
         return $this;
     }
 
-    public function getUnitAmount(): ?float
-    {
-        return $this->unitAmount;
-    }
-
-    public function setUnitAmount(?float $unitAmount): self
-    {
-        $this->unitAmount = $unitAmount;
-
-        return $this;
-    }
-
-    public function getNotes(): ?string
-    {
-        return $this->notes;
-    }
-
-    public function setNotes(?string $notes): self
-    {
-        $this->notes = $notes;
-
-        return $this;
-    }
-
     /**
      * @return array<string, Field>
      */
@@ -70,8 +44,6 @@ final class BudgetBalance extends Model
         return [
             'Period' => Field::string()->using('setPeriod'),
             'Amount' => Field::number()->using('setAmount'),
-            'UnitAmount' => Field::number()->using('setUnitAmount'),
-            'Notes' => Field::string()->using('setNotes'),
         ];
     }
 }
