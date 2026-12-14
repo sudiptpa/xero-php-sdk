@@ -155,4 +155,16 @@ final class ContactGroupsTest extends TestCase
 
         (new ContactGroup())->contacts();
     }
+
+    public function test_it_removes_all_contacts_from_a_group(): void
+    {
+        $transport = (new FakeTransport())->push(new Response(204));
+
+        $removed = Xero::withAccessToken('token', $transport)->tenant('tenant-123')
+            ->accounting()->contactGroups()->contacts('group-1')->removeAll();
+
+        self::assertTrue($removed);
+        self::assertSame('DELETE', $transport->requests()[0]->method);
+        self::assertSame('/api.xro/2.0/ContactGroups/group-1/Contacts', $transport->requests()[0]->path);
+    }
 }

@@ -21,8 +21,18 @@ final class Reports implements DefinesScopes
     public function scopes(): ScopeRequirements
     {
         return new ScopeRequirements(
-            broad: [],
-            granular: ['accounting.reports.read']
+            broad: ['accounting.reports.read'],
+            granular: [
+                'accounting.reports.aged.read',
+                'accounting.reports.balancesheet.read',
+                'accounting.reports.banksummary.read',
+                'accounting.reports.budgetsummary.read',
+                'accounting.reports.executivesummary.read',
+                'accounting.reports.profitandloss.read',
+                'accounting.reports.taxreports.read',
+                'accounting.reports.tenninetynine.read',
+                'accounting.reports.trialbalance.read',
+            ]
         );
     }
 

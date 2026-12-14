@@ -155,6 +155,37 @@ final class Invoices implements PaginatesResults, DefinesScopes
     }
 
     /**
+     * Creates new records and updates existing ones in a single request. Each
+     * returned record carries its own status and validation errors.
+     *
+     * @param list<Invoice> $invoices
+     * @return ResourceCollection<Invoice>
+     */
+    public function saveMany(array $invoices, ?string $idempotencyKey = null): ResourceCollection
+    {
+        if ($invoices === []) {
+            return new ResourceCollection([]);
+        }
+
+        $response = $this->client
+            ->post('/api.xro/2.0/Invoices')
+            ->withQuery(['summarizeErrors' => 'false'])
+            ->withHeaders($idempotencyKey === null ? [] : ['Idempotency-Key' => $idempotencyKey])
+            ->withJson([
+                'Invoices' => array_map(
+                    static fn (Invoice $invoice): array => $invoice->toRequest(),
+                    $invoices
+                ),
+            ])
+            ->send();
+
+        return new ResourceCollection(array_map(
+            $this->mapInvoice(...),
+            Json::extractList($response->json(), 'Invoices')
+        ));
+    }
+
+    /**
      * @param array<string, mixed> $payload
      */
     public function mapInvoice(array $payload): Invoice

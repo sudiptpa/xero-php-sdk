@@ -27,7 +27,7 @@ final class ExpenseClaims implements DefinesScopes
     {
         return new ScopeRequirements(
             broad: ['accounting.transactions'],
-            granular: ['accounting.transactions.read', 'accounting.transactions']
+            granular: []
         );
     }
 

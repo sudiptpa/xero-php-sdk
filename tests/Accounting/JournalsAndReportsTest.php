@@ -300,6 +300,7 @@ final class JournalsAndReportsTest extends TestCase
         self::assertSame('Report 0', $balanceSheet->getReportName());
         self::assertSame('Type0', $balanceSheet->getReportType());
 
-        self::assertSame(['accounting.reports.read'], $reports->scopes()->granular);
+        self::assertSame(['accounting.reports.read'], $reports->scopes()->broad);
+        self::assertContains('accounting.reports.balancesheet.read', $reports->scopes()->granular);
     }
 }
