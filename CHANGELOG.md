@@ -8,6 +8,7 @@ All notable changes to this package are documented here.
 
 - Added `Budget::getCreatedIn()` to show which Xero tool created a budget.
 - Added `contacts($groupId)->removeAll()` to empty a contact group.
+- Added PHP 8.6 support.
 
 ### Fixed
 
