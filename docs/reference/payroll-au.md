@@ -1032,7 +1032,7 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 | `status` | string or null | `setStatus()` |
 | `totalHours` | int, float, or null | `setTotalHours()` |
 | `updatedDateUTC` | string or null | `setUpdatedDateUTC()` |
-| `timesheetLines` | list of objects ([Payroll\AU\Timesheet\TimesheetLine](payroll-au.md#payrollautimesheettimesheetline)) | `()` |
+| `timesheetLines` | list of objects ([Payroll\AU\Timesheet\TimesheetLine](payroll-au.md#payrollautimesheettimesheetline)) | `addTimesheetLine()` |
 
 ### Public methods
 

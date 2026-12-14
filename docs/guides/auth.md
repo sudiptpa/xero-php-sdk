@@ -98,9 +98,9 @@ The token tracks two expiry times:
 Custom connections use client credentials. There is no tenant discovery step.
 
 Xero stopped accepting new custom connections on 1 December 2026. Existing ones
-keep working until September 2027. New apps for a single organisation should use
-a [Single Organisation App](https://developer.xero.com/documentation/guides/oauth2/custom-connections/)
-with the authorization code flow above.
+keep working until September 2027. For a new integration with one organisation,
+create a Single Organisation App and use client credentials. It needs a paid plan.
+See the [Custom Integration FAQ](https://developer.xero.com/faq/custom-integration).
 
 ```php
 $client = $connections->customConnection([

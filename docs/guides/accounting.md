@@ -12,9 +12,13 @@ Covers the main Accounting API surface used in production integrations.
 - `accounting.manualjournals.read` / `accounting.manualjournals`: manual journals
 - `accounting.reports.*.read`: one scope for each report, for example `accounting.reports.balancesheet.read`
 - `accounting.budgets.read`: budgets
+- `accounting.journals.read`: journals
+- `accounting.attachments.read` / `accounting.attachments`: attachments
+- `paymentservices`: payment services, only for certified partners
 
 Receipts and expense claims have no granular scope. They need the broad
-`accounting.transactions` scope, which Xero retires on 13 September 2027.
+`accounting.transactions` scope, which Xero retires on 13 September 2027. Apps
+created on or after 2 March 2026 cannot request it.
 
 ## Contacts
 
