@@ -128,6 +128,8 @@ $connections->disconnectTenant('tenant-id');
 - `accounting.invoices.read` / `accounting.invoices`: invoices and credit notes
 - `accounting.payments.read` / `accounting.payments`: payments
 - `accounting.banktransactions.read` / `accounting.banktransactions`: bank transactions
+- `accounting.manualjournals.read` / `accounting.manualjournals`: manual journals
+- See the [Accounting guide](accounting.md#scopes) for the full list
 - Keep scope lists small for payroll, files, assets, finance, and app-store flows
 - Apps created on or after 2 March 2026 must use granular scopes
 - Apps created before 2 March 2026 can start requesting granular scopes from April 2026

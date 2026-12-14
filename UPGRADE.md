@@ -6,6 +6,7 @@
 
 - `BudgetBalance::getUnitAmount()`, `setUnitAmount()`, `getNotes()`, and `setNotes()` have been removed. Use `getPeriod()` and `getAmount()`.
 - `scopes()->granular` returns different values. If you build your authorization URL from it, ask users to connect again so the new scopes are granted.
+- For reports, `accounting.reports.read` moved from `granular` to `broad`. `granular` now lists one scope for each report.
 - Receipts and expense claims now return an empty `granular` list. They only work with the broad `accounting.transactions` scope.
 
 ## 5.0.0
