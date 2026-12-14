@@ -538,7 +538,8 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 - [`update(string $bankTransactionId): Sujip\Xero\Accounting\BankTransaction\Payload`](../../src/Accounting/BankTransaction/BankTransactions.php#L110)
 - [`history(string $bankTransactionId): Sujip\Xero\Accounting\History`](../../src/Accounting/BankTransaction/BankTransactions.php#L115)
 - [`attachments(string $bankTransactionId): Sujip\Xero\Accounting\Attachments`](../../src/Accounting/BankTransaction/BankTransactions.php#L120)
-- [`mapBankTransaction(array $payload): Sujip\Xero\Accounting\BankTransaction\BankTransaction`](../../src/Accounting/BankTransaction/BankTransactions.php#L128)
+- [`saveMany(array $bankTransactions, ?string $idempotencyKey = NULL): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/BankTransaction/BankTransactions.php#L132)
+- [`mapBankTransaction(array $payload): Sujip\Xero\Accounting\BankTransaction\BankTransaction`](../../src/Accounting/BankTransaction/BankTransactions.php#L159)
 
 ## Accounting\BankTransaction\Payload
 
@@ -1372,9 +1373,10 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 - [`history(string $contactId): Sujip\Xero\Accounting\History`](../../src/Accounting/Contact/Contacts.php#L144)
 - [`attachments(string $contactId): Sujip\Xero\Accounting\Attachments`](../../src/Accounting/Contact/Contacts.php#L149)
 - [`cisSettings(string $contactId): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/Contact/Contacts.php#L157)
-- [`mapContact(array $payload): Sujip\Xero\Accounting\Contact\Contact`](../../src/Accounting/Contact/Contacts.php#L186)
-- [`mapAddress(array $payload): Sujip\Xero\Accounting\Contact\Address`](../../src/Accounting/Contact/Contacts.php#L194)
-- [`mapPhone(array $payload): Sujip\Xero\Accounting\Contact\Phone`](../../src/Accounting/Contact/Contacts.php#L202)
+- [`saveMany(array $contacts, ?string $idempotencyKey = NULL): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/Contact/Contacts.php#L190)
+- [`mapContact(array $payload): Sujip\Xero\Accounting\Contact\Contact`](../../src/Accounting/Contact/Contacts.php#L217)
+- [`mapAddress(array $payload): Sujip\Xero\Accounting\Contact\Address`](../../src/Accounting/Contact/Contacts.php#L225)
+- [`mapPhone(array $payload): Sujip\Xero\Accounting\Contact\Phone`](../../src/Accounting/Contact/Contacts.php#L233)
 
 ## Accounting\Contact\Payload
 
@@ -2095,8 +2097,9 @@ Extends [Support\Model](support.md#supportmodel). Inherited methods are document
 - [`email(string $invoiceId, ?string $idempotencyKey = NULL): void`](../../src/Accounting/Invoice/Invoices.php#L122)
 - [`onlineInvoiceUrl(string $invoiceId): ?string`](../../src/Accounting/Invoice/Invoices.php#L134)
 - [`pdf(string $invoiceId): string`](../../src/Accounting/Invoice/Invoices.php#L147)
-- [`mapInvoice(array $payload): Sujip\Xero\Accounting\Invoice\Invoice`](../../src/Accounting/Invoice/Invoices.php#L160)
-- [`mapLineItem(array $payload): Sujip\Xero\Accounting\Invoice\LineItem`](../../src/Accounting/Invoice/Invoices.php#L168)
+- [`saveMany(array $invoices, ?string $idempotencyKey = NULL): Sujip\Xero\Support\ResourceCollection`](../../src/Accounting/Invoice/Invoices.php#L164)
+- [`mapInvoice(array $payload): Sujip\Xero\Accounting\Invoice\Invoice`](../../src/Accounting/Invoice/Invoices.php#L191)
+- [`mapLineItem(array $payload): Sujip\Xero\Accounting\Invoice\LineItem`](../../src/Accounting/Invoice/Invoices.php#L199)
 
 ## Accounting\Invoice\LineItem
 

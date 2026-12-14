@@ -11,7 +11,7 @@ source declares them. Parent links cover inherited methods.
 
 | Area | Types | Model fields | Public methods |
 | --- | ---: | ---: | ---: |
-| [Accounting](accounting.md) | 145 | 682 | 2286 |
+| [Accounting](accounting.md) | 145 | 682 | 2289 |
 | [App Store](appstore.md) | 9 | 36 | 99 |
 | [Assets](assets.md) | 10 | 51 | 158 |
 | [Auth](auth.md) | 8 | 0 | 45 |
@@ -30,7 +30,7 @@ source declares them. Parent links cover inherited methods.
 | [Projects](projects.md) | 14 | 51 | 228 |
 | [Support](support.md) | 10 | 16 | 60 |
 | [Webhooks](webhooks.md) | 4 | 11 | 63 |
-| Total | 410 | 1677 | 5533 |
+| Total | 410 | 1677 | 5536 |
 
 Counts cover declarations in this release. Constructors and public methods
 declared on each type are included. Inherited methods are listed on the declaring type.

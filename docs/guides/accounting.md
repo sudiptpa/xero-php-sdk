@@ -20,6 +20,31 @@ Receipts and expense claims have no granular scope. They need the broad
 `accounting.transactions` scope, which Xero retires on 13 September 2027. Apps
 created on or after 2 March 2026 cannot request it.
 
+## Bulk create and update
+
+Contacts, invoices, and bank transactions have `saveMany()`. A record with an ID
+is updated, and a record without one is created.
+
+```php
+use Sujip\Xero\Accounting\Contact\Contact;
+
+$results = $xero->accounting()
+    ->contacts()
+    ->saveMany([
+        (new Contact())->setName('Acme Pty Ltd'),
+        (new Contact())->setContactID('contact-id')->setName('New name'),
+    ]);
+
+foreach ($results as $contact) {
+    if ($contact->getStatusAttributeString() === 'ERROR') {
+        $errors = $contact->getValidationErrors();
+    }
+}
+```
+
+One bad record does not stop the others. Check `getStatusAttributeString()` on
+each result, because a failed record can still have an ID.
+
 ## Contacts
 
 ```php
