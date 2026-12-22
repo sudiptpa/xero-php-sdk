@@ -2,7 +2,7 @@
   <img src="art/banner.svg" alt="xero-php-sdk" width="100%">
 </p>
 
-[![PHP 8.2-8.5](https://img.shields.io/badge/PHP-8.2--8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.2-8.6](https://img.shields.io/badge/PHP-8.2--8.6-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Tests](https://github.com/sudiptpa/xero-php-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/sudiptpa/xero-php-sdk/actions/workflows/ci.yml)
 [![Latest Version](https://img.shields.io/packagist/v/sudiptpa/xero-php-sdk.svg)](https://packagist.org/packages/sudiptpa/xero-php-sdk)
 [![Total Downloads](https://img.shields.io/packagist/dt/sudiptpa/xero-php-sdk.svg)](https://packagist.org/packages/sudiptpa/xero-php-sdk)
@@ -16,7 +16,7 @@
 
 If this package saves you time, [GitHub Sponsors](https://github.com/sponsors/sudiptpa) is a simple way to support it.
 
-A fluent, framework-agnostic Xero SDK for PHP 8.2 to 8.5. No runtime dependencies. Drop it into Laravel, Symfony, or a plain PHP project; it runs anywhere PHP runs.
+A fluent, framework-agnostic Xero SDK for PHP 8.2 to 8.6. No runtime dependencies. Drop it into Laravel, Symfony, or a plain PHP project; it runs anywhere PHP runs.
 
 - Typed models and array responses for Xero resources
 - Fluent builders for reads and writes
@@ -30,7 +30,7 @@ composer require sudiptpa/xero-php-sdk
 
 Requires:
 
-- PHP 8.2 to 8.5
+- PHP 8.2 to 8.6
 - `ext-json`
 - `ext-curl` (for the built-in transport)
 

@@ -15,6 +15,7 @@ final class Budget extends Model
     private ?string $type = null;
     private ?string $description = null;
     private ?string $updatedDateUTC = null;
+    private ?string $createdIn = null;
 
     /**
      * @var list<BudgetLine>
@@ -86,6 +87,18 @@ final class Budget extends Model
         return $this;
     }
 
+    public function getCreatedIn(): ?string
+    {
+        return $this->createdIn;
+    }
+
+    public function setCreatedIn(?string $createdIn): self
+    {
+        $this->createdIn = $createdIn;
+
+        return $this;
+    }
+
     /**
      * @return list<BudgetLine>
      */
@@ -147,6 +160,7 @@ final class Budget extends Model
             'Type' => Field::string()->using('setType'),
             'Description' => Field::string()->using('setDescription'),
             'UpdatedDateUTC' => Field::string()->using('setUpdatedDateUTC'),
+            'CreatedIn' => Field::string()->using('setCreatedIn'),
             'BudgetLines' => Field::many(BudgetLine::class)->using('addBudgetLine'),
             'Tracking' => Field::many(TrackingCategory::class)->using('addTracking'),
         ];

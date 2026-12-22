@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sujip\Xero\Accounting\Invoice;
 
+use InvalidArgumentException;
 use Sujip\Xero\Client;
 use Sujip\Xero\Concerns\BuildsQueries;
 use Sujip\Xero\Concerns\HasPagination;
@@ -152,6 +153,46 @@ final class Invoices implements PaginatesResults, DefinesScopes
             ->send();
 
         return $response->body;
+    }
+
+    /**
+     * Creates new records and updates existing ones in a single request. Each
+     * returned record carries its own status and validation errors.
+     *
+     * @param list<Invoice> $invoices
+     * @return ResourceCollection<Invoice>
+     */
+    public function saveMany(array $invoices, ?string $idempotencyKey = null): ResourceCollection
+    {
+        if ($invoices === []) {
+            return new ResourceCollection([]);
+        }
+
+        $types = array_map(
+            static fn (Invoice $invoice): ?string => $invoice->getType(),
+            $invoices
+        );
+
+        if (in_array('ACCREC', $types, true) && in_array('ACCPAY', $types, true)) {
+            throw new InvalidArgumentException('Invoices cannot mix ACCREC and ACCPAY records in one request.');
+        }
+
+        $response = $this->client
+            ->post('/api.xro/2.0/Invoices')
+            ->withQuery(['summarizeErrors' => 'false'])
+            ->withHeaders($idempotencyKey === null ? [] : ['Idempotency-Key' => $idempotencyKey])
+            ->withJson([
+                'Invoices' => array_map(
+                    static fn (Invoice $invoice): array => $invoice->toRequest(),
+                    $invoices
+                ),
+            ])
+            ->send();
+
+        return new ResourceCollection(array_map(
+            $this->mapInvoice(...),
+            Json::extractList($response->json(), 'Invoices')
+        ));
     }
 
     /**

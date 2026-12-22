@@ -148,7 +148,7 @@ final class Timesheet extends Model
             'status' => Field::string()->using('setStatus'),
             'totalHours' => Field::number()->using('setTotalHours'),
             'updatedDateUTC' => Field::string()->using('setUpdatedDateUTC'),
-            'timesheetLines' => Field::many(TimesheetLine::class),
+            'timesheetLines' => Field::many(TimesheetLine::class)->using('addTimesheetLine'),
         ];
     }
 

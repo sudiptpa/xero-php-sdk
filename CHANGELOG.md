@@ -2,6 +2,25 @@
 
 All notable changes to this package are documented here.
 
+## 6.0.0 (Unreleased)
+
+### Added
+
+- Added `Budget::getCreatedIn()` to show which Xero tool created a budget.
+- Added `contacts($groupId)->removeAll()` to empty a contact group.
+- Added PHP 8.6 support.
+- Added `saveMany()` to create or update many contacts, invoices, or bank transactions in one request.
+
+### Fixed
+
+- `scopes()->granular` now lists Xero's current scope names for Accounting resources. Broad scopes stop working on 13 September 2027.
+- `scopes()` on reports now puts the old `accounting.reports.read` scope under `broad`.
+- Invoice `saveMany()` rejects mixed `ACCREC` and `ACCPAY` batches before sending them to Xero.
+
+### Removed
+
+- Removed `unitAmount` and `notes` from budget balances. Xero no longer defines them.
+
 ## 5.1.0 (2026-11-05)
 
 ### Added

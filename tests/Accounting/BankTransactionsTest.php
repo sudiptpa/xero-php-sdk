@@ -190,7 +190,7 @@ final class BankTransactionsTest extends TestCase
         $scopes = $resource->scopes();
 
         self::assertSame(['accounting.transactions'], $scopes->broad);
-        self::assertSame(['accounting.transactions.read', 'accounting.transactions'], $scopes->granular);
+        self::assertSame(['accounting.banktransactions.read', 'accounting.banktransactions'], $scopes->granular);
     }
 
     public function test_it_can_paginate_bank_transactions(): void

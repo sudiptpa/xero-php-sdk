@@ -181,6 +181,37 @@ final class Contacts implements PaginatesResults, DefinesScopes
     }
 
     /**
+     * Creates new records and updates existing ones in a single request. Each
+     * returned record carries its own status and validation errors.
+     *
+     * @param list<Contact> $contacts
+     * @return ResourceCollection<Contact>
+     */
+    public function saveMany(array $contacts, ?string $idempotencyKey = null): ResourceCollection
+    {
+        if ($contacts === []) {
+            return new ResourceCollection([]);
+        }
+
+        $response = $this->client
+            ->post('/api.xro/2.0/Contacts')
+            ->withQuery(['summarizeErrors' => 'false'])
+            ->withHeaders($idempotencyKey === null ? [] : ['Idempotency-Key' => $idempotencyKey])
+            ->withJson([
+                'Contacts' => array_map(
+                    static fn (Contact $contact): array => $contact->toRequest(),
+                    $contacts
+                ),
+            ])
+            ->send();
+
+        return new ResourceCollection(array_map(
+            $this->mapContact(...),
+            Json::extractList($response->json(), 'Contacts')
+        ));
+    }
+
+    /**
      * @param array<string, mixed> $payload
      */
     public function mapContact(array $payload): Contact

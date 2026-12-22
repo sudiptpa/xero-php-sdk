@@ -70,9 +70,13 @@ $ids = $payload->resourceIds();
 
 ## Event categories and fields
 
-Xero OpenAPI 19.0.0 defines `CONTACT`, `INVOICE`, `SUBSCRIPTION`, `CREDITNOTE`,
+Xero OpenAPI 21.0.0 defines `CONTACT`, `INVOICE`, `SUBSCRIPTION`, `CREDITNOTE`,
 `PREPAYMENT`, and `OVERPAYMENT` categories. Subscribe to each required category
 in your Xero app settings. The parser keeps category strings as received.
+
+Xero's webhook guide also lists a Payment category, which the OpenAPI
+specification does not define yet. For payments, an update event means the
+payment was deleted.
 
 The payload exposes `events`, `firstEventSequence`, `lastEventSequence`, and
 `entropy`. Each event exposes `resourceUrl`, `resourceId`, `eventCategory`,
