@@ -15,6 +15,7 @@ All notable changes to this package are documented here.
 
 - `scopes()->granular` now lists Xero's current scope names for Accounting resources. Broad scopes stop working on 13 September 2027.
 - `scopes()` on reports now puts the old `accounting.reports.read` scope under `broad`.
+- Invoice `saveMany()` rejects mixed `ACCREC` and `ACCPAY` batches before sending them to Xero.
 
 ### Removed
 

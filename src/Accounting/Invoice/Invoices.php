@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sujip\Xero\Accounting\Invoice;
 
+use InvalidArgumentException;
 use Sujip\Xero\Client;
 use Sujip\Xero\Concerns\BuildsQueries;
 use Sujip\Xero\Concerns\HasPagination;
@@ -165,6 +166,15 @@ final class Invoices implements PaginatesResults, DefinesScopes
     {
         if ($invoices === []) {
             return new ResourceCollection([]);
+        }
+
+        $types = array_map(
+            static fn (Invoice $invoice): ?string => $invoice->getType(),
+            $invoices
+        );
+
+        if (in_array('ACCREC', $types, true) && in_array('ACCPAY', $types, true)) {
+            throw new InvalidArgumentException('Invoices cannot mix ACCREC and ACCPAY records in one request.');
         }
 
         $response = $this->client

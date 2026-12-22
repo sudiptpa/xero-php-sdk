@@ -45,6 +45,10 @@ foreach ($results as $contact) {
 One bad record does not stop the others. Check `getStatusAttributeString()` on
 each result, because a failed record can still have an ID.
 
+Invoice batches must contain only sales invoices (`ACCREC`) or only bills
+(`ACCPAY`). Xero rejects a request that mixes both document types. Split mixed
+work into separate `saveMany()` calls.
+
 ## Contacts
 
 ```php

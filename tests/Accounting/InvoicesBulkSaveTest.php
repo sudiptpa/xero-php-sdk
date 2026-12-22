@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sujip\Xero\Tests\Accounting;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use Sujip\Xero\Accounting\Invoice\Invoice;
 use Sujip\Xero\Http\FakeTransport;
@@ -49,5 +50,48 @@ final class InvoicesBulkSaveTest extends TestCase
 
         self::assertSame([], $results->all());
         self::assertSame([], $transport->requests());
+    }
+
+    public function test_it_rejects_mixed_sales_and_purchase_invoices_before_sending(): void
+    {
+        $transport = new FakeTransport();
+
+        try {
+            Xero::withAccessToken('token', $transport)->tenant('tenant-123')
+                ->accounting()->invoices()
+                ->saveMany([
+                    (new Invoice())->setType('ACCREC'),
+                    (new Invoice())->setType('ACCPAY'),
+                ]);
+
+            self::fail('Expected mixed invoice types to be rejected.');
+        } catch (InvalidArgumentException $exception) {
+            self::assertSame(
+                'Invoices cannot mix ACCREC and ACCPAY records in one request.',
+                $exception->getMessage()
+            );
+        }
+
+        self::assertSame([], $transport->requests());
+    }
+
+    public function test_it_sends_same_type_invoices_in_one_request(): void
+    {
+        $transport = (new FakeTransport())->push(new Response(200, body: json_encode([
+            'Invoices' => [
+                ['Type' => 'ACCREC'],
+                ['Type' => 'ACCREC'],
+            ],
+        ], JSON_THROW_ON_ERROR)));
+
+        $results = Xero::withAccessToken('token', $transport)->tenant('tenant-123')
+            ->accounting()->invoices()
+            ->saveMany([
+                (new Invoice())->setType('ACCREC'),
+                (new Invoice())->setType('ACCREC'),
+            ]);
+
+        self::assertCount(1, $transport->requests());
+        self::assertCount(2, $results);
     }
 }
