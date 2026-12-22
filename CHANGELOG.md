@@ -2,7 +2,7 @@
 
 All notable changes to this package are documented here.
 
-## 6.0.0 (Unreleased)
+## 6.0.0 (2026-12-22)
 
 ### Added
 
